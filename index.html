@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Birthday Surprise For You</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=M+PLUS+Rounded+1c:wght@500;800&family=Kiwi+Maru:wght@400;500&family=Pacifico&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="style.css">
+
+    <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+</head>
+
+<body>
+
+    <!-- BGM -->
+    <audio id="bgm" loop>
+        <source src="music.mp3" type="audio/mp3">
+    </audio>
+
+    <!-- キラキラ -->
+    <canvas id="sparkle-canvas"></canvas>
+
+    <!-- 音楽ボタン -->
+    <button id="music-toggle" class="hidden" onclick="toggleMusic()">🔊</button>
+
+    <!-- ログイン -->
+    <div id="login-screen" class="active">
+        <div class="login-box-wrapper">
+            <div class="ribbon-top"></div>
+
+            <div class="login-box">
+                <h2 class="rounded-font">ENTER PASSWORD</h2>
+
+                <div class="keypad">
+                    <button onclick="press(1)">1</button><button onclick="press(2)">2</button><button onclick="press(3)">3</button>
+                    <button onclick="press(4)">4</button><button onclick="press(5)">5</button><button onclick="press(6)">6</button>
+                    <button onclick="press(7)">7</button><button onclick="press(8)">8</button><button onclick="press(9)">9</button>
+                    <button onclick="clearInput()">C</button><button onclick="press(0)">0</button><button onclick="check()">Go</button>
+                </div>
+
+                <div id="dots">
+                    <span class="dot"></span><span class="dot"></span><span class="dot"></span><span class="dot"></span>
+                </div>
+
+                <p class="music-hint rounded-font">※ 音量をオンにして進んでね ♪</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 本編 -->
+    <div id="surprise-screen">
+
+        <!-- 手紙 -->
+        <div class="letter-box">
+
+            <div class="polaroid-wrapper">
+                <div class="tape-masking"></div>
+
+                <div class="polaroid">
+                    <img src="photo.jpg" alt="photo">
+                    <p class="handwriting">Happy Birthday!</p>
+                </div>
+            </div>
+
+            <div class="message kiwi-font">
+                <h3 class="fancy-font">Dear Haruchan</h3>
+                <p>
+                    Happy Birthday to the keeper of my heart.<br>
+                    There was my life before you,<br>
+                    and then there is my life with you.<br>
+                    I never want to go back to my life before you.<br>
+                    You are my home, my anchor, and my greatest adventure.<br>
+                    I'm so in love with you.<br>
+                    Have the most magical year.
+                </p>
+                <p class="signature fancy-font" id="secret-name">Hitoshi</p>
+            </div>
+
+        </div>
+
+        <!-- ケーキ -->
+        <div class="cake-section">
+            <div id="cake" onclick="igniteSurprise()">🎂</div>
+            <p class="instruction rounded-font">Click to make a wish!</p>
+        </div>
+
+        <!-- スライダー -->
+        <div id="slider-container" class="hidden">
+            <div class="slider-track">
+                <script>
+                    for (let i = 1; i <= 12; i++) {
+                        document.write(`
+                            <div class="slide-wrapper">
+                                <img src="${i}.jpg" class="slide">
+                            </div>
+                        `);
+                    }
+                    for (let i = 1; i <= 12; i++) {
+                        document.write(`
+                            <div class="slide-wrapper">
+                                <img src="${i}.jpg" class="slide">
+                            </div>
+                        `);
+                    }
+                </script>
+            </div>
+
+            <!-- 最終メッセージ -->
+            <div id="final-message">
+                <h1 class="handwriting">I love you more than anything.</h1>
+                <p class="rounded-font">最高の一年になりますように！</p>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- ★動画（1個だけ） -->
+    <div id="final-message" class="hidden">
+        <h1 class="handwriting">I love you ❤️</h1>
+        <p class="rounded-font">
+            I'll always love you, forever.<br>
+            Please let me stay by your side.
+        </p>
+    </div>
+    <button id="back-button">← Back</button>
+    <div id="video-overlay">
+        <div class="video-message">
+            <h1 class="handwriting">Forever with you ❤️</h1>
+            <p class="rounded-font">Happy Birthday, My Love.</p>
+        </div>
+    </div>
+    <!-- JS -->
+    <script src="script.js"></script>
+
+</body>
+</html>

@@ -1,0 +1,448 @@
+
+/* =========================
+   Base
+========================= */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    padding: 0;
+    background-color: #d32f2f;
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+    color: white;
+}
+
+/* =========================
+   Canvas
+========================= */
+#sparkle-canvas {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 0;
+}
+
+/* =========================
+   Music Button
+========================= */
+#music-toggle {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 100;
+    width: 50px;
+    height: 50px;
+    border-radius: 50%;
+    border: 2px solid #ff80ab;
+    background: rgba(255, 255, 255, 0.9);
+    font-size: 1.5rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    transition: transform 0.2s;
+}
+
+#music-toggle:active {
+    transform: scale(0.9);
+}
+
+/* =========================
+   Fonts
+========================= */
+.rounded-font { font-family: 'M PLUS Rounded 1c', sans-serif; }
+.handwriting { font-family: 'Caveat', cursive; font-weight: 700; }
+.kiwi-font { font-family: 'Kiwi Maru', serif; line-height: 2; }
+.fancy-font { font-family: 'Pacifico', cursive; }
+
+/* =========================
+   Screens
+========================= */
+#login-screen,
+#surprise-screen {
+    display: none;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    z-index: 10;
+}
+
+#surprise-screen {
+    padding: 50px 0;
+    overflow-y: auto;
+    overflow-x: hidden;
+    height: 100vh;
+}
+
+.active {
+    display: flex !important;
+}
+
+.hidden {
+    display: none !important;
+}
+
+/* =========================
+   Login
+========================= */
+.login-box-wrapper {
+    position: relative;
+}
+
+.ribbon-top {
+    position: absolute;
+    top: -30px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 120px;
+    height: 60px;
+    background: url('https://raw.githubusercontent.com/yutaka-sk/test/main/ribbon_cute.png') no-repeat center;
+    background-size: contain;
+    z-index: 20;
+}
+
+.login-box {
+    background: rgba(255, 250, 250, 0.9);
+    backdrop-filter: blur(10px);
+    padding: 50px 40px 40px;
+    border-radius: 50px;
+    border: 3px solid #ff80ab;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(211, 47, 47, 0.3);
+    animation: floating 3s infinite ease-in-out;
+}
+
+.keypad {
+    display: grid;
+    grid-template-columns: repeat(3, 80px);
+    gap: 15px;
+    margin-top: 25px;
+}
+
+.keypad button {
+    width: 80px;
+    height: 80px;
+    border-radius: 50%;
+    border: none;
+    background: #ff80ab;
+    color: white;
+    font-size: 1.8rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+    box-shadow: 0 5px 10px rgba(0,0,0,0.1);
+}
+
+.keypad button:hover {
+    background: #ff4081;
+    transform: translateY(-3px);
+}
+
+.keypad button:active {
+    transform: scale(0.9);
+}
+
+#dots {
+    margin-top: 25px;
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+}
+
+.dot {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: #ffcdd2;
+    transition: 0.3s;
+}
+
+.dot.filled {
+    background: #d32f2f;
+    box-shadow: 0 0 15px #d32f2f;
+}
+
+.music-hint {
+    color: #d32f2f;
+    font-size: 0.9rem;
+    margin-top: 20px;
+    font-weight: bold;
+}
+
+/* =========================
+   Animations
+========================= */
+@keyframes floating {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+}
+
+@keyframes fadeInSlide {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes pulse {
+    from { transform: scale(1); }
+    to { transform: scale(1.1); }
+}
+
+@keyframes glow {
+    from { box-shadow: 0 0 5px white; }
+    to { box-shadow: 0 0 20px #ff80ab; }
+}
+
+@keyframes pulseText {
+    0%, 100% { opacity: 0.5; }
+    50% { opacity: 1; }
+}
+
+/* =========================
+   Letter
+========================= */
+.letter-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 30px;
+    margin-bottom: 60px;
+    width: 90%;
+    max-width: 650px;
+    animation: fadeInSlide 1.5s ease-out;
+}
+
+.polaroid-wrapper {
+    position: relative;
+}
+
+.tape-masking {
+    position: absolute;
+    top: -10px;
+    left: 50%;
+    transform: translateX(-50%) rotate(-5deg);
+    width: 120px;
+    height: 35px;
+    background: rgba(255, 128, 171, 0.7);
+    box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    z-index: 10;
+}
+
+.polaroid {
+    background: white;
+    padding: 20px 20px 60px;
+    box-shadow: 0 25px 50px rgba(0,0,0,0.4);
+    transform: rotate(-3deg);
+    border-radius: 5px;
+}
+
+.polaroid img {
+    width: 100%;
+    max-width: 380px;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+}
+
+.polaroid p {
+    color: #333;
+    font-size: 2.8rem;
+    text-align: center;
+}
+
+.message {
+    background: #fffaf0;
+    color: #444;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+    width: 100%;
+    border: 2px dashed #ff80ab;
+}
+
+.signature {
+    text-align: right;
+    font-size: 2.5rem !important;
+    margin-top: 25px;
+    color: #d32f2f;
+}
+
+/* =========================
+   Cake
+========================= */
+.cake-section {
+    text-align: center;
+    margin-bottom: 60px;
+    position: relative;
+}
+
+#cake {
+    font-size: 8rem;
+    cursor: pointer;
+    transition: 0.4s;
+    animation: pulse 1s infinite alternate;
+}
+
+#cake:hover {
+    transform: scale(1.2) rotate(5deg);
+}
+
+.instruction {
+    color: white;
+    margin-top: 10px;
+    font-weight: bold;
+    font-size: 1.1rem;
+}
+
+/* =========================
+   Slider
+========================= */
+#slider-container {
+    width: 100%;
+    text-align: center;
+    background: rgba(255,255,255,0.1);
+    backdrop-filter: blur(5px);
+    padding: 40px 0;
+    margin-bottom: 60px;
+}
+
+.slider-track {
+    display: flex;
+    width: max-content;
+    gap: 20px;
+    animation: scroll 200s linear infinite;
+}
+
+@keyframes scroll {
+    0% { transform: translateX(0); }
+    100% { transform: translateX(-50%); }
+}
+
+.slide-wrapper {
+    width: 320px;
+    height: 320px;
+}
+
+.slide {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: 10px solid white;
+    border-radius: 10px;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.3);
+}
+
+.secret-photo {
+    cursor: pointer;
+    animation: glow 2s infinite alternate;
+}
+
+/* =========================
+   Final message
+========================= */
+#final-message {
+    text-align: center;
+    padding: 0 20px 100px;
+}
+
+#final-message h1 {
+    font-size: 3.5rem;
+    text-shadow: 0 0 15px rgba(255,255,255,0.7);
+}
+
+#final-message p {
+    font-size: 1.2rem;
+    font-weight: bold;
+}
+
+/* =========================
+   Video
+========================= */
+#memory-video {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 1.5s ease;
+    z-index: 30;
+    filter: brightness(0.35) blur(2px);
+}
+
+#memory-video.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+#video-overlay {
+    position: fixed;
+    inset: 0;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 2s ease;
+    z-index: 31;
+}
+
+#video-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.video-message h1 {
+    font-size: 4rem;
+    color: white;
+    text-shadow: 0 0 20px rgba(255,255,255,0.8);
+}
+
+.video-message p {
+    font-size: 1.4rem;
+    color: white;
+    text-shadow: 0 0 10px rgba(255,255,255,0.7);
+}
+
+/* =========================
+   Responsive
+========================= */
+@media (max-width: 768px) {
+    .video-message h1 { font-size: 2.5rem; }
+    .video-message p { font-size: 1rem; }
+}
+
+#secret-name {
+    cursor: pointer;
+}
+
+#back-button {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    z-index: 100;
+
+    padding: 10px 18px;
+    border-radius: 30px;
+    border: none;
+
+    background: rgba(255,255,255,0.9);
+    color: #d32f2f;
+
+    font-weight: bold;
+    cursor: pointer;
+}
+
+#final-message {
+    text-align: center;
+    padding: 60px 20px;
+    color: white;
+}
